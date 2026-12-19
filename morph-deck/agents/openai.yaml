@@ -1,0 +1,4 @@
+interface:
+  display_name: "Morph Deck"
+  short_description: "Cinematic PowerPoint Morph decks with real 3D and choreographed transitions"
+  default_prompt: "Make a Morph presentation about ..."
