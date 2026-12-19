@@ -1,8 +1,20 @@
-# morph-deck
+<p align="center">
+  <img src="docs/hero.png" alt="morph-deck - PowerPoint decks that move like film" width="100%">
+</p>
 
-**An agent skill that makes PowerPoint Morph decks look like a motion designer built them.**
-Give it to Claude, ChatGPT or Codex, ask for a Morph presentation, get a `.pptx` with real 3D,
-camera moves and choreographed transitions - verified frame by frame against real PowerPoint.
+<p align="center">
+  <a href="morph-deck.skill?raw=true"><img src="https://img.shields.io/badge/download-morph--deck.skill-3D55FF?style=for-the-badge" alt="Download the skill"></a>
+  <img src="https://img.shields.io/badge/Claude-skill-D97757?style=for-the-badge" alt="Claude skill">
+  <img src="https://img.shields.io/badge/ChatGPT%20%C2%B7%20Codex-compatible-10A37F?style=for-the-badge" alt="ChatGPT and Codex compatible">
+  <img src="https://img.shields.io/badge/license-MIT-F3F2EE?style=for-the-badge" alt="MIT licence">
+</p>
+
+<p align="center">
+  <b>Give it to Claude, ChatGPT or Codex. Ask for a Morph presentation.<br>
+  Get a <code>.pptx</code> with real 3D, camera moves and choreographed transitions - checked frame by frame against PowerPoint.</b>
+</p>
+
+<br>
 
 | Poster + 3D hero | Product launch |
 |---|---|
@@ -12,8 +24,16 @@ camera moves and choreographed transitions - verified frame by frame against rea
 | ![Annual report](docs/annual.gif) | ![Journey](docs/journey.gif) |
 | `examples/annual.py` - bars grow, the record bar becomes the page, a rolling counter | `examples/journey.py` - a photo opens from a circle, Ken Burns, a camera travels the route |
 
-These are unedited video exports from PowerPoint for Mac (File → Export → MP4) of decks the skill
-generated, shown as GIFs. Run any example to get the `.pptx` and play it yourself.
+<p align="center"><sub>Unedited video exports from PowerPoint for Mac (File → Export → MP4) of decks the skill generated.
+Run any example to get the <code>.pptx</code> and play it yourself.</sub></p>
+
+## Quick start
+
+1. **Install** - Claude (claude.ai / desktop): download [`morph-deck.skill`](morph-deck.skill?raw=true) and add it
+   under *Settings → Capabilities → Skills*. Claude Code: copy `morph-deck/` to `~/.claude/skills/`.
+   ChatGPT / Codex: upload the folder as a skill (`~/.codex/skills/` for Codex).
+2. **Ask** - *"Make a Morph presentation launching our app, dark and cinematic, with the phone in 3D."*
+3. **Present** - open the `.pptx` in PowerPoint (Microsoft 365 / 2019+, Windows or Mac) and press play.
 
 ## Why this exists
 
@@ -38,21 +58,18 @@ to do it. This skill brings:
 - **morphify** - add Morph to an existing deck (pairs pictures, text and shapes across slides).
 - Embedded open-licence fonts (Anton, Inter, Inter Display, Instrument Serif, Space Grotesk, Poppins).
 
-## Install
+## Requirements
 
-**Claude (claude.ai, desktop):** download [`morph-deck.skill`](morph-deck.skill?raw=true) and add it
-under Settings → Capabilities → Skills. **Claude Code:** copy the `morph-deck/` folder to
-`~/.claude/skills/morph-deck`.
-
-**ChatGPT / Codex / other agents:** the folder follows the open Agent Skills layout (`SKILL.md` +
-`scripts/` + `references/`). Upload the zip, or place it in your agent's skills directory
-(`~/.codex/skills/` for Codex). It needs Python 3.10+ with:
+The skill runs Python 3.10+ in the agent's sandbox (Claude and ChatGPT have it built in):
 
 ```bash
 pip install python-pptx lxml numpy pillow fonttools      # ffmpeg optional for preview videos
 ```
 
-## Use
+The folder follows the open Agent Skills layout (`SKILL.md` + `scripts/` + `references/`), so any
+agent that reads skills can use it.
+
+## Prompts that work
 
 > "Make a Morph presentation launching our budgeting app, dark and cinematic, with the phone in 3D.
 > Here is the app screenshot."
